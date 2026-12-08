@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5fb1629e82f14bb79b0cbbb1c548a7a8" Name="Diagram1" ZoomLevel="67">
+        <EntityTypeShape EntityType="Pr7RPMModel.cart" Width="1.5" PointX="6.5" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Pr7RPMModel.cartItems" Width="1.5" PointX="7.125" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Pr7RPMModel.category" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Pr7RPMModel.order" Width="1.5" PointX="4" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Pr7RPMModel.orderItems" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Pr7RPMModel.pickupPoint" Width="1.5" PointX="0.75" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Pr7RPMModel.product" Width="1.5" PointX="3" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Pr7RPMModel.user" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <AssociationConnector Association="Pr7RPMModel.FK_cart_user" ManuallyRouted="false" />
+        <AssociationConnector Association="Pr7RPMModel.FK_cartItems_cart" ManuallyRouted="false" />
+        <AssociationConnector Association="Pr7RPMModel.FK_cartItems_product" ManuallyRouted="false" />
+        <AssociationConnector Association="Pr7RPMModel.FK_product_category" ManuallyRouted="false" />
+        <AssociationConnector Association="Pr7RPMModel.FK_order_pickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="Pr7RPMModel.FK_order_user" ManuallyRouted="false" />
+        <AssociationConnector Association="Pr7RPMModel.FK_orderItems_order" ManuallyRouted="false" />
+        <AssociationConnector Association="Pr7RPMModel.FK_orderItems_product" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
