@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="98a89725e9d040b3b2088a0033369e2d" Name="Diagram1" ZoomLevel="99">
+        <EntityTypeShape EntityType="BuilderPCpr11Model.assembly_" Width="1.5" PointX="6" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.basepart_" Width="1.5" PointX="3" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.boardformfactorcase_" Width="1.5" PointX="13.5" PointY="17.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.case_" Width="1.5" PointX="5.25" PointY="16.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.casesize_" Width="1.5" PointX="3" PointY="21.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.certificate_" Width="1.5" PointX="6" PointY="30.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.cpu_" Width="1.5" PointX="8.25" PointY="16.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.fandimension_" Width="1.5" PointX="9" PointY="24.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.formfactor_" Width="1.5" PointX="11.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.gpu_" Width="1.5" PointX="5.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.gpuinterface_" Width="1.5" PointX="3" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.hdd_" Width="1.5" PointX="13.5" PointY="20.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.igpu_" Width="1.5" PointX="6" PointY="24.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.manufacturer_" Width="1.5" PointX="0.75" PointY="17.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.memorytype_" Width="1.5" PointX="9" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.motherboard_" Width="1.5" PointX="5.25" PointY="20.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.partassembly_" Width="1.5" PointX="8.25" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.parttype_" Width="1.5" PointX="0.75" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.powersupply_" Width="1.5" PointX="8.25" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.processorcooler_" Width="1.5" PointX="11.25" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.ram_" Width="1.5" PointX="11.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.socket_" Width="1.5" PointX="6" PointY="27.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.socketprocessorcooler_" Width="1.5" PointX="13.5" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.ssd_" Width="1.5" PointX="13.5" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.storagedevice_" Width="1.5" PointX="11.25" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.storagedeviceinterface_" Width="1.5" PointX="9" PointY="27.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.storagedevicetype_" Width="1.5" PointX="9" PointY="29.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.videoconnector_" Width="1.5" PointX="5.25" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BuilderPCpr11Model.videoconnectorgpu_" Width="1.5" PointX="7.5" PointY="10.125" IsExpanded="true" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_partassembly__assembly_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_basepart__manufacturer_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_basepart__parttype_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_case__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_cpu__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_gpu__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_motherboard__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_partassembly__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_powersupply__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_processorcooler__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_ram__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_storagedevice__basepart_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_boardformfactorcase__case_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_boardformfactorcase__formfactor_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_case__casesize_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_powersupply__certificate_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_cpu__igpu_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_cpu__socket_1" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_powersupply__fandimension_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_processorcooler__fandimension_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_motherboard__formfactor_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_gpu__gpuinterface_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_videoconnectorgpu__gpu_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_hdd__storagedevice_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_motherboard__memorytype_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_ram__memorytype_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_motherboard__socket_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_socketprocessorcooler__processorcooler_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_socketprocessorcooler__socket_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_ssd__storagedevice_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_storagedevice__storagedeviceinterface_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_storagedevice__storagedevicetype_" ManuallyRouted="false" />
+        <AssociationConnector Association="BuilderPCpr11Model.FK_videoconnectorgpu__videoconnector_" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
