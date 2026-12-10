@@ -7,7 +7,7 @@ using System.Xml.Linq;
 
 namespace WpfPR11
 {
-    internal partial class assembly_
+    public partial class assembly_
     {
         public decimal TotalPrice => partassembly_.Sum(pa => pa.basepart_.price);
 

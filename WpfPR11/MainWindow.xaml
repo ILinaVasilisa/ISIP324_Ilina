@@ -7,6 +7,6 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        
+        <Frame x:Name="MainFrame" Grid.Row="0" Source="Pages/Page1.xaml" NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

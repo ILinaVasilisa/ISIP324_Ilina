@@ -1,0 +1,84 @@
+﻿<Page x:Class="WpfPR11.Pages.Page1"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WpfPR11.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Собрать конфигурацию ПК">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="350" />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBox x:Name="SearchBox" Height="30" TextChanged="SearchBox_TextChanged"/>
+            <ComboBox x:Name="ManufacturerFilter" Height="30" DisplayMemberPath="name" SelectionChanged="ManufacturerFilter_SelectionChanged"/>
+
+            <ListBox x:Name="PartsList" Grid.Row="2">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Source="{Binding image}" Width="60" Height="60"/>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding name}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding DisplayName}" Foreground="DarkGreen"/>
+                            </StackPanel>
+
+                            <Button Grid.Column="2" Content="Добавить" Width="80" Height="30"
+                                    Tag="{Binding}" Click="AddPart_Click"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+
+        <Border Grid.Column="1" Background="#F0F0F0" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Выбранные комплектующие:" FontWeight="Bold" FontSize="16"/>
+
+                <ListBox x:Name="SelectedPartsList" Grid.Row="1">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="LightGray" BorderThickness="1" Padding="5">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding name}" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding price, StringFormat={}{0:N0} ₽}"/>
+                                    <Button Content="Удалить" Tag="{Binding}" Click="RemovePart_Click" 
+                                            Background="LightCoral" HorizontalAlignment="Left"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <StackPanel Grid.Row="2">
+                    <TextBlock x:Name="TotalPriceText" FontSize="20" FontWeight="Bold" Foreground="DarkGreen"/>
+                    <Button Content="Сохранить сборку" Click="SaveAssembly_Click" Height="40"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
