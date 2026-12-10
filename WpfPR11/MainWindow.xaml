@@ -8,5 +8,6 @@
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Frame x:Name="MainFrame" Grid.Row="0" Source="Pages/Page1.xaml" NavigationUIVisibility="Hidden"/>
+        <Button Content="Сохранённые сборки" Click="BtnAssemblies_Click" Width="180" Height="35" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
     </Grid>
 </Window>

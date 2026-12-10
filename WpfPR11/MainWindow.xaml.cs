@@ -24,5 +24,10 @@ namespace WpfPR11
         {
             InitializeComponent();
         }
+        private void BtnAssemblies_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new Pages.Page3());
+        }
+
     }
 }
