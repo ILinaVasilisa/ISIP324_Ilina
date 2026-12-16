@@ -55,8 +55,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Bosses.cs" />
+    <Compile Include="Gamer.cs" />
     <Compile Include="StartWindow.xaml.cs">
       <DependentUpon>StartWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Villians.cs" />
+    <Compile Include="WindowMystery.xaml.cs">
+      <DependentUpon>WindowMystery.xaml</DependentUpon>
     </Compile>
     <Page Include="Style.xaml">
       <SubType>Designer</SubType>
@@ -75,6 +81,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="StartWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WindowMystery.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

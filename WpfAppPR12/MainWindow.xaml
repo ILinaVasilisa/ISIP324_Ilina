@@ -5,8 +5,68 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfAppPR12"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Roguelike-game" Height="450" Width="800" Style="{StaticResource {x:Type Window}}">
+
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Roguelike-game" FontFamily="Algerian" TextAlignment="Center" Style="{StaticResource HeaderText}" Background="Black" Height="40"/>
+
+        <Border Grid.Row="1" BorderBrush="DarkRed" BorderThickness="2">
+            <Grid Grid.Row="1" Height="40">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Margin="0,0,20,0" x:Name="FloorNumb" Style="{StaticResource HeaderText}" FontSize="20"/>
+                <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="0,0,20,0" >
+                    <TextBlock Text="Здоровье " Style="{StaticResource HeaderText}" FontSize="20"/>
+                    <ProgressBar x:Name="HealthBar" Margin="10" Height="25" Width="200" Value="100" Minimum="0" Maximum="100"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!--ОСНОВНОЕ ОКНО С ПЕРСОНАЖАМИ GRID.ROW="2"-->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--ПЕРСОНАЖ подправить вид-->
+            <TextBlock Grid.Column="1" Text="{Binding CharDamage}" Foreground="Salmon" Margin="100,50,200,0"/>
+            <Image Grid.Column="1" Source="{Binding CharImage}" HorizontalAlignment="Right" Width="100" Height="150" Margin="0,10,150,0"/>
+            <TextBlock Grid.Column="1" Text="{Binding CharHit}" Foreground="LemonChiffon" Margin="100,0,200,100"/>
+
+            <!--ЗЛОДЕИ тоже подправить вид-->
+            <TextBlock Grid.Column="0" Text="{Binding VilDamage}" Foreground="Salmon" Margin="100,50,200,0"/>
+            <Image Grid.Column="0" Source="{Binding VilImage}" HorizontalAlignment="Right" Width="150" Height="200" Margin="0,10,150,0"/>
+            <TextBlock Grid.Column="0" Text="{Binding VilHit}" Foreground="LemonChiffon" Margin="100,0,200,100"/>
+        </Grid>
+
+        <Grid Grid.Row="3" Height="150">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Row="3" Grid.Column="1" BorderBrush="DarkGreen" BorderThickness="1"/>
+            <StackPanel Grid.Row="3" Grid.Column="1">
+                <TextBlock Text="ХОДЫ" FontSize="15" TextAlignment="Center" Foreground="Azure"/>
+                <ScrollViewer Grid.Row="3" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="TextLog" VerticalAlignment="Bottom" Height="150"/>
+                    <!--Grid.Row="3" Grid.Column="1"-->
+                </ScrollViewer>
+            </StackPanel>
+
+            <Border Grid.Row="3" Grid.Column="0" BorderBrush="DarkGoldenrod" BorderThickness="1"/>
+            <TextBlock Text="ИНВЕНТАРЬ" FontSize="15" TextAlignment="Center" Foreground="Azure"/>
+        </Grid>
     </Grid>
 </Window>

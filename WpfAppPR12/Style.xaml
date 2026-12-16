@@ -3,11 +3,15 @@
     <Style TargetType="Window">
         <Setter Property="Background" Value="#061d0a"/>
     </Style>
+    <Style x:Key="Smth" TargetType="Window">
+        <Setter Property="Background" Value="#24652e"/>
+    </Style>
     <Style TargetType="Button">
         <Setter Property="Background" Value="Chocolate"/>
     </Style>
     <Style x:Key="HeaderText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="LightGoldenrodYellow"/>
         <Setter Property="FontSize" Value="30"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 </ResourceDictionary>
