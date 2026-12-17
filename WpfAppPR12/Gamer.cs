@@ -3,27 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace WpfAppPR12
 {
     public class Gamer
     {
-        private int health = 100;
-        public int Health
+        public int health = 100;
+        public string charImage = "/Pictures/Пр12 Хоббит.png";
+        public string CharImage
         {
-            set
+            get
             {
-                if (value <= 0)
+                if (health == 0)
                 {
-                    health = 0;
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("\n~ ВЫ УМЕРЛИ! ~");
-                    Console.ResetColor();
-                    return;
+                    return "/Pictures/Пр12 ХобСдох.png";
                 }
-                health = value > 100 ? 100 : value;
+                return charImage;
             }
-            get { return health; }
         }
 
         private int floor = 1;
@@ -41,13 +39,13 @@ namespace WpfAppPR12
 
         public Dictionary<string, int> weapon = new Dictionary<string, int>()
             {
-                { "Деревянный меч", 20 }
+                { "Деревянный меч", 3 }
             };
         public Dictionary<string, int> Weapon
         {
             set
             {
-                if (value == null || value.Count <= 0) { Console.WriteLine(" !- У ВАС НЕТ ОРУЖИЯ -! "); return; }
+                if (value == null || value.Count <= 0) { MessageBox.Show(" !- У ВАС НЕТ ОРУЖИЯ -! ", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
                 weapon = value;
             }
             get { return weapon; }
@@ -61,17 +59,17 @@ namespace WpfAppPR12
         {
             set
             {
-                if (value == null || value.Count <= 0) { Console.WriteLine(" !- У ВАС НЕТ ДОСПЕХ -! "); return; }
+                if (value == null || value.Count <= 0) { MessageBox.Show(" !- У ВАС НЕТ ДОСПЕХ -! ", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
                 armor = value;
             }
             get { return armor; }
         }
-        public void Info()
+        public string Info()
         {
-            Console.WriteLine("+++ ВАШЕ ТЕКУЩЕЕ СОСТОЯНИЕ +++" +
-                $"\nЗдоровье: {Health}" +
+            return "+++ ВАШЕ ТЕКУЩЕЕ СОСТОЯНИЕ +++" +
+                $"\nЗдоровье: {health}" +
                 $"\nОружие: {string.Join(", ", Weapon.Select(x => $"{x.Key} на {x.Value}НР"))}" + // LINQ
-                $"\nДоспехи: {string.Join(", ", Armor.Select(x => $"{x.Key} - защита {x.Value}%"))}"); // LINQ
+                $"\nДоспехи: {string.Join(", ", Armor.Select(x => $"{x.Key} - защита {x.Value}%"))}"; // LINQ
         }
     }
 }

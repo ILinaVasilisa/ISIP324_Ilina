@@ -9,7 +9,7 @@
     <Grid>
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
             <TextBlock Text="Roguelike-game" FontFamily="Algerian" Style="{StaticResource HeaderText}"/>
-            <Button Content="Начать" Height="30" Margin="0,10,0,0" Click="StartButton_Click"/>
+            <Button Content="Начать игру" Height="30" Margin="0,10,0,0" Click="StartButton_Click"/>
             <Button Content="Выход" Height="30" Margin="0,10,0,0" Click="ExitButton_Click"/>
         </StackPanel>
         

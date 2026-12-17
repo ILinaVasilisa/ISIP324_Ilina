@@ -115,5 +115,17 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Pictures\Пр12 АрхимагС++.png" />
+    <Resource Include="Pictures\Пр12 ВВГ.png" />
+    <Resource Include="Pictures\Пр12 Гоблин.png" />
+    <Resource Include="Pictures\Пр12 Ковальск.png" />
+    <Resource Include="Pictures\Пр12 Маг.png" />
+    <Resource Include="Pictures\Пр12 ПестовС--.png" />
+    <Resource Include="Pictures\Пр12 Скелет.png" />
+    <Resource Include="Pictures\Пр12 Хоббит.png" />
+    <Resource Include="Pictures\Пр12 ХобСдох.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

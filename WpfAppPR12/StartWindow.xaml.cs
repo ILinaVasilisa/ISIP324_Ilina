@@ -26,9 +26,8 @@ namespace WpfAppPR12
 
         private void StartButton_Click(object sender, RoutedEventArgs e)
         {
-            MainWindow gameWindow = new MainWindow();
-            gameWindow.Show();
-
+            MainWindow mainWindow = new MainWindow();
+            mainWindow.Show();
             this.Close();
         }
 

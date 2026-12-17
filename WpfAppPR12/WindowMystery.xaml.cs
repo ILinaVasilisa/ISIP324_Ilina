@@ -15,12 +15,12 @@ namespace WpfAppPR12
         public bool ItemTaken { get; private set; } = false;
         public string ChosenItemName { get; private set; } = "";
 
-        public WindowMystery()
+        public WindowMystery(Gamer gamer, Dictionary<string, int> itemsList)
         {
             InitializeComponent();
 
-            //g = gamer;
-            //items = itemsList;
+            g = gamer;
+            items = itemsList;
 
             LoadItem();
         }
@@ -31,13 +31,12 @@ namespace WpfAppPR12
 
             if (rand_item.Key.Contains("Лечебное зелье") || rand_item.Key.Contains("Гематогенка"))
             {
-                g.Health += rand_item.Value;
-                if (g.Health > 100) g.Health = 100;
+                g.health += rand_item.Value;
+                if (g.health > 100) g.health = 100;
 
                 FindText.Text = $"$% ПОЗДРАВЛЯЕМ! %$\n\n" +
                                 $"Вы нашли: {rand_item.Key}\n" +
-                                $"Исцеление на {rand_item.Value} HP!\n\n" +
-                                $"~ Вы полностью исцелились! HP: {g.Health} ~";
+                                $"Исцеление на {rand_item.Value} HP!"; // + $"~ Вы полностью исцелились! HP: {g.health} ~
 
                 CurrentEquipmentText.Text = "";
                 YesButton.Visibility = Visibility.Collapsed;
@@ -50,8 +49,7 @@ namespace WpfAppPR12
             {
                 FindText.Text = $"$% ПОЗДРАВЛЯЕМ! %$\n\n" +
                                 $"Вы нашли новую вещь:\n" +
-                                $"- {rand_item.Key}, защита на {rand_item.Value}%!\n\n" +
-                                $"??? Забрать новые доспехи?";
+                                $"- {rand_item.Key}, защита на {rand_item.Value}%!\n\n";
 
                 CurrentEquipmentText.Text =
                     $"P.S. Ваша нынешняя экипировка: " +
@@ -65,8 +63,7 @@ namespace WpfAppPR12
             // Оружие
             FindText.Text = $"$% ПОЗДРАВЛЯЕМ! %$\n\n" +
                             $"Вы нашли новую вещь:\n" +
-                            $"- {rand_item.Key} на {rand_item.Value} HP!\n\n" +
-                            $"??? Забрать новое оружие?";
+                            $"- {rand_item.Key} на {rand_item.Value} HP!";
 
             CurrentEquipmentText.Text =
                 $"P.S. Ваше нынешнее оружие: " +
