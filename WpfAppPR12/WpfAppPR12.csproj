@@ -61,6 +61,9 @@
       <DependentUpon>StartWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Villians.cs" />
+    <Compile Include="WindowInventory.xaml.cs">
+      <DependentUpon>WindowInventory.xaml</DependentUpon>
+    </Compile>
     <Compile Include="WindowMystery.xaml.cs">
       <DependentUpon>WindowMystery.xaml</DependentUpon>
     </Compile>
@@ -81,6 +84,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="StartWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="WindowInventory.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

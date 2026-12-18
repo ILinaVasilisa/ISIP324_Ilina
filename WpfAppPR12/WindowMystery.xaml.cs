@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
-using System.Windows.Controls;
 
 namespace WpfAppPR12
 {
@@ -18,82 +17,65 @@ namespace WpfAppPR12
         public WindowMystery(Gamer gamer, Dictionary<string, int> itemsList)
         {
             InitializeComponent();
-
             g = gamer;
             items = itemsList;
-
             LoadItem();
         }
+
+        public KeyValuePair<string, int> _currentItem;
 
         private void LoadItem()
         {
             var rand_item = items.ElementAt(rand.Next(items.Count));
+            _currentItem = rand_item;
 
+            // Зелья
             if (rand_item.Key.Contains("Лечебное зелье") || rand_item.Key.Contains("Гематогенка"))
             {
-                g.health += rand_item.Value;
-                if (g.health > 100) g.health = 100;
-
                 FindText.Text = $"$% ПОЗДРАВЛЯЕМ! %$\n\n" +
                                 $"Вы нашли: {rand_item.Key}\n" +
-                                $"Исцеление на {rand_item.Value} HP!"; // + $"~ Вы полностью исцелились! HP: {g.health} ~
+                                $"Исцеление на {rand_item.Value} HP!";
 
-                CurrentEquipmentText.Text = "";
-                YesButton.Visibility = Visibility.Collapsed;
-                NoButton.Content = "ОК";
+                CurrentEquipmentText.Text = "Взять зелье в инвентарь?";
+                YesButton.Tag = "potion";
                 return;
             }
 
             // Доспехи
             if (rand_item.Key.Contains("Мантия невидимка") || rand_item.Key.Contains("Кожа дракона"))
             {
+                string currentArmor = g.Armor.Count > 0
+                    ? $"{g.Armor.First().Key} ({g.Armor.First().Value}% защиты)"
+                    : "НЕТ ДОСПЕХА";
+
                 FindText.Text = $"$% ПОЗДРАВЛЯЕМ! %$\n\n" +
-                                $"Вы нашли новую вещь:\n" +
-                                $"- {rand_item.Key}, защита на {rand_item.Value}%!\n\n";
+                                $"Вы нашли: {rand_item.Key}\n" +
+                                $"Защита: {rand_item.Value}%\n\n" +
+                                $"Ваш текущий доспех: {currentArmor}";
 
-                CurrentEquipmentText.Text =
-                    $"P.S. Ваша нынешняя экипировка: " +
-                    $"{string.Join(", ", g.Armor.Select(x => $"{x.Key} - защита {x.Value}%"))}";
-
+                CurrentEquipmentText.Text = "Взять новый доспех?";
                 YesButton.Tag = "armor";
                 NoButton.Tag = "armor";
                 return;
             }
 
             // Оружие
+            string currentWeapon = g.Weapon.Count > 0
+                ? $"{g.Weapon.First().Key} ({g.Weapon.First().Value} урона)"
+                : "НЕТ ОРУЖИЯ";
+
             FindText.Text = $"$% ПОЗДРАВЛЯЕМ! %$\n\n" +
-                            $"Вы нашли новую вещь:\n" +
-                            $"- {rand_item.Key} на {rand_item.Value} HP!";
+                            $"Вы нашли: {rand_item.Key}\n" +
+                            $"Урон: {rand_item.Value}\n\n" +
+                            $"Ваше текущее оружие: {currentWeapon}";
 
-            CurrentEquipmentText.Text =
-                $"P.S. Ваше нынешнее оружие: " +
-                $"{string.Join(", ", g.Weapon.Select(x => $"{x.Key} на {x.Value}HP"))}";
-
+            CurrentEquipmentText.Text = "Взять новое оружие?";
             YesButton.Tag = "weapon";
             NoButton.Tag = "weapon";
-
-            _currentItem = rand_item;
         }
-
-        private KeyValuePair<string, int> _currentItem;
 
         private void Yes_Click(object sender, RoutedEventArgs e)
         {
-            if (YesButton.Visibility != Visibility.Visible)
-            {
-                Close();
-                return;
-            }
-
-            if (YesButton.Tag as string == "armor")
-            {
-                g.Armor = new Dictionary<string, int> { { _currentItem.Key, _currentItem.Value } };
-            }
-            else
-            {
-                g.Weapon = new Dictionary<string, int> { { _currentItem.Key, _currentItem.Value } };
-            }
-
             ItemTaken = true;
             ChosenItemName = _currentItem.Key;
 

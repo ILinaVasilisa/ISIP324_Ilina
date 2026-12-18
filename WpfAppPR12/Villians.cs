@@ -29,7 +29,7 @@ namespace WpfAppPR12
 
     class Goblin : Villian
     {
-        public override string Name => "Гоблин-блин";
+        public override string Name => "Гоблин";
         public override int Health => 30;
         public override int Attack => 12;
         public override int Protection => 3;
@@ -51,7 +51,7 @@ namespace WpfAppPR12
 
     class Wizard : Villian
     {
-        public override string Name => "Маг-макдак";
+        public override string Name => "Маг";
         public override int Health => 25;
         public override int Attack => 15;
         public override int Protection => 2;
