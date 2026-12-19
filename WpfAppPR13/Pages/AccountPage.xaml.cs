@@ -11,10 +11,7 @@ namespace WpfAppPR13.Pages
         {
             InitializeComponent();
 
-            var appointments = Core.Context.Appointments
-                .Where(a => a.ClientId == Core.CurrentUser.Id && a.Status != 0)
-                .OrderByDescending(a => a.AppointmentDateTime)
-                .ToList();
+            var appointments = Core.Context.Appointments.Where(a => a.ClientId == Core.CurrentUser.Id && a.Status != 0).OrderByDescending(a => a.AppointmentDateTime).ToList();
 
             LbMyAppointments.ItemsSource = appointments.Select(a => new
             {

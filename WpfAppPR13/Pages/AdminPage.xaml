@@ -1,13 +1,7 @@
 ﻿<Page x:Class="WpfAppPR13.Pages.AdminPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:WpfAppPR13.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
       Title="AdminPage">
-    
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -15,40 +9,91 @@
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Управление пользователями" 
-               FontSize="28" Foreground="#e94560" 
-               HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                   FontSize="28" Foreground="#e94560" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
 
-        <ListBox x:Name="LbUsers" Background="#0f3460" Foreground="White" 
-             BorderBrush="#e94560" BorderThickness="1" Height="400">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Grid Margin="5">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="150"/>
-                            <ColumnDefinition Width="100"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="{Binding FullName}" FontSize="16"/>
-                        <TextBlock Grid.Column="1" Text="{Binding RoleName}" FontSize="14" Foreground="#e94560"/>
-                        <TextBlock Grid.Column="2" Text="{Binding IsFrozenText}" FontSize="14" Foreground="Yellow"/>
-                    </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="350"/>
+            </Grid.ColumnDefinitions>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
-            <ComboBox x:Name="CbRole" Width="150" Height="35" Margin="0,0,10,0">
-                <ComboBoxItem Content="1 - Клиент"/>
-                <ComboBoxItem Content="2 - Мастер"/>
-                <ComboBoxItem Content="3 - Менеджер"/>
-                <ComboBoxItem Content="4 - Админ"/>
-            </ComboBox>
-            <Button Content="Изменить роль" Width="150" Height="40" 
-                Background="#e94560" Foreground="White" 
-                Margin="0,0,10,0" Click="BtnChangeRole_Click"/>
-            <Button Content="Заморозить/Разморозить" Width="200" Height="40" 
-                Background="#0f3460" Foreground="White" 
-                Margin="0,0,10,0" Click="BtnFreeze_Click"/>
-        </StackPanel>
+            <Border Grid.Column="0" Background="#0f3460" CornerRadius="10" Padding="15" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Пользователи" FontSize="20" Foreground="White" Margin="0,0,0,10"/>
+                    <ListBox x:Name="LbUsers" Background="#16213e" Foreground="White" 
+                             BorderBrush="#e94560" BorderThickness="1" Height="450">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1a1a2e" CornerRadius="5" Padding="8" Margin="3">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="100"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding FullName}" FontSize="14" Foreground="White"/>
+                                            <TextBlock Text="{Binding Login, StringFormat='Логин: {0}'}" FontSize="12" Foreground="Gray"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding RoleName}" FontSize="13" 
+                                                   Foreground="#e94560" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding IsFrozenText}" FontSize="12" 
+                                                   Foreground="Yellow" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                        <ComboBox x:Name="CbRole" Width="150" Height="35" Margin="0,0,10,0">
+                            <ComboBoxItem Content="1 - Клиент"/>
+                            <ComboBoxItem Content="2 - Мастер"/>
+                            <ComboBoxItem Content="3 - Менеджер"/>
+                            <ComboBoxItem Content="4 - Админ"/>
+                        </ComboBox>
+                        <Button Content="Изменить роль" Width="150" Height="40" 
+                                Background="#e94560" Foreground="White" 
+                                Margin="0,0,10,0" Click="BtnChangeRole_Click"/>
+                        <Button Content="Заморозить" Width="130" Height="40" 
+                                Background="#3498db" Foreground="White" 
+                                Margin="0,0,10,0" Click="BtnFreeze_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Форма добавления пользователя -->
+            <Border Grid.Column="1" Background="#0f3460" CornerRadius="10" Padding="15">
+                <StackPanel>
+                    <TextBlock Text="Добавить пользователя" FontSize="20" Foreground="White" 
+                               Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Логин:" Foreground="#e94560" Margin="0,0,0,3"/>
+                    <TextBox x:Name="TbLogin" Height="30" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Пароль:" Foreground="#e94560" Margin="0,0,0,3"/>
+                    <PasswordBox x:Name="PbPassword" Height="30" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="ФИО:" Foreground="#e94560" Margin="0,0,0,3"/>
+                    <TextBox x:Name="TbFullName" Height="30" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Телефон:" Foreground="#e94560" Margin="0,0,0,3"/>
+                    <TextBox x:Name="TbPhone" Height="30" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Роль:" Foreground="#e94560" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="CbNewRole" Height="30" Margin="0,0,0,15">
+                        <ComboBoxItem Content="1 - Клиент"/>
+                        <ComboBoxItem Content="2 - Мастер"/>
+                        <ComboBoxItem Content="3 - Менеджер"/>
+                        <ComboBoxItem Content="4 - Админ"/>
+                    </ComboBox>
+
+                    <Button Content="Добавить пользователя" Height="45" 
+                            Background="#e94560" Foreground="White" FontSize="16"
+                            Click="BtnAddUser_Click"/>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Page>

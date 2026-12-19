@@ -73,5 +73,55 @@ namespace WpfAppPR13.Pages
             MessageBox.Show(user.IsFrozen ? "Пользователь заморожен!" : "Пользователь разморожен!");
         }
 
+        private void BtnAddUser_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(TbLogin.Text) ||
+                string.IsNullOrEmpty(PbPassword.Password) ||
+                string.IsNullOrEmpty(TbFullName.Text))
+            {
+                MessageBox.Show("Заполните логин, пароль и ФИО!");
+                return;
+            }
+
+            if (Core.Context.Users.Any(u => u.Login == TbLogin.Text))
+            {
+                MessageBox.Show("Такой логин уже существует!");
+                return;
+            }
+
+            // Проверка роли
+            var roleItem = CbNewRole.SelectedItem as ComboBoxItem;
+            if (roleItem == null)
+            {
+                MessageBox.Show("Выберите роль!");
+                return;
+            }
+
+            var roleText = roleItem.Content.ToString();
+            int roleId = int.Parse(roleText.Split(' ')[0]);
+
+            // Создание пользователя
+            var user = new Users
+            {
+                Login = TbLogin.Text,
+                Password = PbPassword.Password,
+                FullName = TbFullName.Text,
+                Phone = TbPhone.Text,
+                RoleId = roleId,
+                IsFrozen = false
+            };
+
+            Core.Context.Users.Add(user);
+            Core.Context.SaveChanges();
+
+            TbLogin.Text = "";
+            PbPassword.Password = "";
+            TbFullName.Text = "";
+            TbPhone.Text = "";
+            CbNewRole.SelectedIndex = -1;
+
+            LoadUsers();
+            MessageBox.Show("Пользователь добавлен!");
+        }
     }
 }

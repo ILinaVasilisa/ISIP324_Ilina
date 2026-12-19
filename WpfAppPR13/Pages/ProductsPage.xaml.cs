@@ -67,7 +67,20 @@ namespace WpfAppPR13.Pages
                 if (manuf != null) query = query.Where(p => p.ManufacturerId == manuf.Id);
             }
 
-            IcProducts.ItemsSource = query.ToList();
+            var products = query.ToList();
+
+            IcProducts.ItemsSource = products.Select(p => new
+            {
+                p.Id,
+                p.Name,
+                p.Description,
+                FinalPrice = p.Price * (1 - p.Discount / 100),
+                p.Discount,
+                p.Rating,
+                p.ManufacturerId,
+                p.ProductTypeId,
+                CardColor = p.Discount > 15 ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(139, 0, 139)) : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(15, 52, 96))
+            }).ToList();
         }
         private void TbSearch_Changed(object sender, TextChangedEventArgs e) => LoadProducts();
         private void Filter_Changed(object sender, SelectionChangedEventArgs e) => LoadProducts();
@@ -75,9 +88,7 @@ namespace WpfAppPR13.Pages
         private void BtnSort_Click(object sender, RoutedEventArgs e)
         {
             var products = IcProducts.ItemsSource.Cast<Products>().ToList();
-            IcProducts.ItemsSource = _sortDescending
-                ? products.OrderByDescending(p => p.Rating).ToList()
-                : products.OrderBy(p => p.Rating).ToList();
+            IcProducts.ItemsSource = _sortDescending ? products.OrderByDescending(p => p.Rating).ToList() : products.OrderBy(p => p.Rating).ToList();
             _sortDescending = !_sortDescending;
         }
 
