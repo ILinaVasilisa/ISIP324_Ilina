@@ -143,7 +143,6 @@ namespace WpfAppPR12
             enemy = enemies[0];
             enemyHealth = enemy.Health;
 
-            TextLog.Text = "";
             TextLog.Text += $"\t-!!!- БОЙ -!!!- (врагов: {enemies.Count})\n";
             TextLog.Text += $"--- ВАМ ВЫПАЛ ПРОТИВНИК ---\n{enemy.Info()}\n";
 
@@ -406,13 +405,6 @@ namespace WpfAppPR12
 
                 UpdateUI();
                 GameOver();
-            }
-            else if (turn > 10)
-            {
-                TextLog.Text += "+== ВЫ ПОЖИМАЕТЕ ДРУГ ДРУГУ РУКИ И РАСХОДИТЕСЬ... ==+\n";
-                inBattle = false;
-                hod++;
-                SetNextButtons();
             }
         }
 
