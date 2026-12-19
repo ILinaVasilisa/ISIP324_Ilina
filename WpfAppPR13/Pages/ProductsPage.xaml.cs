@@ -102,5 +102,9 @@ namespace WpfAppPR13.Pages
             CartService.AddItem(product, 1);
             MessageBox.Show($"Добавлено: {product.Name}");
         }
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService?.GoBack();
+        }
     }
 }

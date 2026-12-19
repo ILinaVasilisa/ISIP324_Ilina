@@ -73,9 +73,5 @@ namespace WpfAppPR13.Pages
             MessageBox.Show(user.IsFrozen ? "Пользователь заморожен!" : "Пользователь разморожен!");
         }
 
-        private void BtnBack_Click(object sender, RoutedEventArgs e)
-        {
-            NavigationService?.GoBack();
-        }
     }
 }

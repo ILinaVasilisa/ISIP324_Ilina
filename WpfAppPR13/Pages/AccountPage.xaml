@@ -12,6 +12,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Мой аккаунт" Style="{StaticResource HeaderTitle}" Margin="0,0,0,20"/>
@@ -25,19 +26,27 @@
             <!-- Мои записи -->
             <Border Grid.Column="0" Background="{StaticResource PanelColor}" CornerRadius="10" Padding="15" Margin="0,0,10,0">
                 <StackPanel>
-                    <TextBlock Text="Мои записи" FontSize="20" Foreground="{StaticResource TextColor}" 
-                           Margin="0,0,0,10"/>
-                    <ListBox x:Name="LbMyAppointments" Background="{StaticResource BgColor}" 
-                         Foreground="{StaticResource TextColor}" 
-                         BorderBrush="{StaticResource AccentColor}" BorderThickness="1" Height="400">
+                    <TextBlock Text="Мои записи" FontSize="20" Foreground="{StaticResource TextColor}" Margin="0,0,0,10"/>
+                    <ListBox x:Name="LbMyAppointments" Background="#16213e" Foreground="White" BorderBrush="#e94560" BorderThickness="1" Height="400">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel Margin="10">
-                                    <TextBlock Text="{Binding AppointmentDateTime, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" 
-                                           FontSize="18" Foreground="{StaticResource AccentColor}"/>
-                                    <TextBlock Text="{Binding MasterID}" FontSize="14"/>
-                                    <TextBlock Text="{Binding ServiceID}" FontSize="14" Foreground="Gray"/>
-                                </StackPanel>
+                                <Border Background="#0f3460" CornerRadius="5" Padding="10" Margin="5">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Date}" FontSize="16" Foreground="#e94560" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Master}" FontSize="14" Margin="0,3,0,0"/>
+                                            <TextBlock Text="{Binding Service}" FontSize="13" Foreground="Gray"/>
+                                            <TextBlock Text="{Binding Price, StringFormat='Цена: {0} ₽'}" FontSize="12" Foreground="Gold"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" CornerRadius="5" Padding="8,4" VerticalAlignment="Center" Background="{Binding StatusColor}">
+                                            <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="White" FontWeight="Bold"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
@@ -47,25 +56,32 @@
             <!-- Мои заказы -->
             <Border Grid.Column="1" Background="{StaticResource PanelColor}" CornerRadius="10" Padding="15" Margin="10,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="Мои заказы" FontSize="20" Foreground="{StaticResource TextColor}" 
-                           Margin="0,0,0,10"/>
-                    <ListBox x:Name="LbMyOrders" Background="{StaticResource BgColor}" 
-                         Foreground="{StaticResource TextColor}" 
-                         BorderBrush="{StaticResource AccentColor}" BorderThickness="1" Height="400">
+                    <TextBlock Text="Мои заказы" FontSize="20" Foreground="{StaticResource TextColor}" Margin="0,0,0,10"/>
+                    <ListBox x:Name="LbMyOrders" Background="#16213e" Foreground="White" BorderBrush="#e94560" BorderThickness="1" Height="400">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel Margin="10">
-                                    <TextBlock Text="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy}'}" 
-                                           FontSize="18" Foreground="{StaticResource AccentColor}"/>
-                                    <TextBlock Text="{Binding DeliveryDate, StringFormat='Доставка: {0:dd.MM.yyyy}'}" 
-                                           FontSize="14"/>
-                                    <TextBlock Text="{Binding PaymentMethod}" FontSize="14" Foreground="Gray"/>
-                                </StackPanel>
+                                <Border Background="#0f3460" CornerRadius="5" Padding="10" Margin="5">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Date}" FontSize="16" Foreground="#e94560" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Delivery, StringFormat='Доставка: {0}'}" FontSize="14" Margin="0,3,0,0"/>
+                                            <TextBlock Text="{Binding Payment, StringFormat='Оплата: {0}'}" FontSize="13" Foreground="Gray"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" CornerRadius="5" Padding="8,4" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="White" FontWeight="Bold"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </StackPanel>
             </Border>
         </Grid>
+        <Button Grid.Row="2" HorizontalAlignment="Left" Content="Назад" Width="100" Height="40" Foreground="#e94560" Click="BtnBack_Click"/>
     </Grid>
 </Page>

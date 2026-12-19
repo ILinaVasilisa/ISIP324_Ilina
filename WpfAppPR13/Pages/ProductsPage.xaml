@@ -12,6 +12,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <Border Grid.Row="0" Background="#0f3460" CornerRadius="10" Padding="15" Margin="0,0,0,10">
@@ -85,5 +86,6 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>
+        <Button Grid.Row="2" HorizontalAlignment="Left" Content="Назад" Width="100" Height="40" Foreground="#e94560" Click="BtnBack_Click"/>
     </Grid>
 </Page>

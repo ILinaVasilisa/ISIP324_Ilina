@@ -1,13 +1,7 @@
 ﻿<Page x:Class="WpfAppPR13.Pages.ManagerPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:WpfAppPR13.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
       Title="ManagerPage">
-
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -15,22 +9,129 @@
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
-            <Button Content="Записи" Width="120" Height="40" Click="BtnShowAppointments_Click" 
-                Background="#e94560" Foreground="White" Margin="0,0,5,0"/>
-            <Button Content="Заказы" Width="120" Height="40" Click="BtnShowOrders_Click" 
-                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
-            <Button Content="Товары" Width="120" Height="40" Click="BtnShowProducts_Click" 
-                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
-            <Button Content="Производители" Width="140" Height="40" Click="BtnShowManufacturers_Click" 
-                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
-            <Button Content="Типы товаров" Width="140" Height="40" Click="BtnShowProductTypes_Click" 
-                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
-            <Button Content="Услуги" Width="120" Height="40" Click="BtnShowServices_Click" 
-                Background="#0f3460" Foreground="White"/>
+            <Button Content="Записи" Width="120" Height="40" Background="#e94560" Foreground="White" 
+                    Margin="0,0,5,0" Click="ShowSection" Tag="Appointments"/>
+            <Button Content="Заказы" Width="120" Height="40" Background="#0f3460" Foreground="White" 
+                    Margin="0,0,5,0" Click="ShowSection" Tag="Orders"/>
+            <Button Content="Товары" Width="120" Height="40" Background="#0f3460" Foreground="White" 
+                    Margin="0,0,5,0" Click="ShowSection" Tag="Products"/>
+            <Button Content="Производители" Width="140" Height="40" Background="#0f3460" Foreground="White" 
+                    Margin="0,0,5,0" Click="ShowSection" Tag="Manufacturers"/>
+            <Button Content="Типы товаров" Width="140" Height="40" Background="#0f3460" Foreground="White" 
+                    Margin="0,0,5,0" Click="ShowSection" Tag="ProductTypes"/>
+            <Button Content="Услуги" Width="120" Height="40" Background="#0f3460" Foreground="White" 
+                    Click="ShowSection" Tag="Services"/>
         </StackPanel>
 
-        <Border Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15">
-            <ContentControl x:Name="CcContent"/>
+        <!-- Записи -->
+        <Border x:Name="SecAppointments" Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15">
+            <StackPanel>
+                <TextBlock Text="Записи" FontSize="24" Foreground="White" Margin="0,0,0,10"/>
+                <ListBox x:Name="LbAppointments" Background="#16213e" Foreground="White" Height="400">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="{Binding Date}" FontSize="16" Foreground="#e94560"/>
+                                <TextBlock Text="{Binding Client}" FontSize="14"/>
+                                <TextBlock Text="{Binding Master}" FontSize="14"/>
+                                <TextBlock Text="{Binding Service}" FontSize="14" Foreground="Gray"/>
+                                <TextBlock Text="{Binding Status}" FontSize="12" Foreground="Yellow"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Заказы -->
+        <Border x:Name="SecOrders" Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Заказы" FontSize="24" Foreground="White" Margin="0,0,0,10"/>
+                <ListBox x:Name="LbOrders" Background="#16213e" Foreground="White" Height="400">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="{Binding Date}" FontSize="16" Foreground="#e94560"/>
+                                <TextBlock Text="{Binding Client}" FontSize="14"/>
+                                <TextBlock Text="{Binding Delivery, StringFormat='Доставка: {0}'}" FontSize="14"/>
+                                <TextBlock Text="{Binding Status}" FontSize="12" Foreground="Yellow"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Товары -->
+        <Border x:Name="SecProducts" Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Товары" FontSize="24" Foreground="White" Margin="0,0,0,10"/>
+                <ListBox x:Name="LbProducts" Background="#16213e" Foreground="White" Height="400">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="{Binding Name}" FontSize="16" Foreground="#e94560"/>
+                                <TextBlock Text="{Binding Price, StringFormat='Цена: {0} ₽'}" FontSize="14"/>
+                                <TextBlock Text="{Binding Discount, StringFormat='Скидка: {0}%'}" FontSize="14"/>
+                                <TextBlock Text="{Binding Frozen}" FontSize="12" Foreground="Yellow"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Производители -->
+        <Border x:Name="SecManufacturers" Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Производители" FontSize="24" Foreground="White" Margin="0,0,0,10"/>
+                <ListBox x:Name="LbManufacturers" Background="#16213e" Foreground="White" Height="350">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" Margin="5" FontSize="14"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBox x:Name="TbNewManuf" Height="35" Margin="0,10,0,5"/>
+                <Button Content="Добавить производителя" Height="35" Background="#e94560" Foreground="White" 
+                        Click="BtnAddManuf_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Типы товаров -->
+        <Border x:Name="SecProductTypes" Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Типы товаров" FontSize="24" Foreground="White" Margin="0,0,0,10"/>
+                <ListBox x:Name="LbProductTypes" Background="#16213e" Foreground="White" Height="350">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" Margin="5" FontSize="14"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBox x:Name="TbNewProdType" Height="35" Margin="0,10,0,5"/>
+                <Button Content="Добавить тип товара" Height="35" Background="#e94560" Foreground="White" 
+                        Click="BtnAddProdType_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Услуги -->
+        <Border x:Name="SecServices" Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Услуги" FontSize="24" Foreground="White" Margin="0,0,0,10"/>
+                <ListBox x:Name="LbServices" Background="#16213e" Foreground="White" Height="400">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="5">
+                                <TextBlock Text="{Binding Name}" FontSize="16" Foreground="#e94560"/>
+                                <TextBlock Text="{Binding TypeName}" FontSize="14"/>
+                                <TextBlock Text="{Binding Price, StringFormat='Цена: {0} ₽'}" FontSize="14"/>
+                                <TextBlock Text="{Binding Duration, StringFormat='Длительность: {0} мин'}" FontSize="12" Foreground="Gray"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
         </Border>
     </Grid>
 </Page>

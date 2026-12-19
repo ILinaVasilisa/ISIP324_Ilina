@@ -49,9 +49,6 @@
             <Button Content="Заморозить/Разморозить" Width="200" Height="40" 
                 Background="#0f3460" Foreground="White" 
                 Margin="0,0,10,0" Click="BtnFreeze_Click"/>
-            <Button Content="← Назад" Width="100" Height="40" 
-                Background="Transparent" Foreground="#e94560" 
-                Click="BtnBack_Click"/>
         </StackPanel>
     </Grid>
 </Page>
