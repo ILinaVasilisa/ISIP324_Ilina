@@ -1,28 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WpfAppPR13.Pages
 {
-    /// <summary>
-    /// Логика взаимодействия для AccountPage.xaml
-    /// </summary>
     public partial class AccountPage : Page
     {
         public AccountPage()
         {
             InitializeComponent();
+
+            LbMyAppointments.ItemsSource = Core.Context.Appointments.Where(a => a.ClientId == Core.CurrentUser.Id).OrderByDescending(a => a.AppointmentDateTime).ToList();
+
+            LbMyOrders.ItemsSource = Core.Context.Orders.Where(o => o.ClientId == Core.CurrentUser.Id).OrderByDescending(o => o.OrderDate).ToList();
         }
     }
 }

@@ -7,8 +7,51 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="AdminPage">
+    
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-    <Grid>
-        
+        <TextBlock Grid.Row="0" Text="Управление пользователями" 
+               FontSize="28" Foreground="#e94560" 
+               HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <ListBox x:Name="LbUsers" Background="#0f3460" Foreground="White" 
+             BorderBrush="#e94560" BorderThickness="1" Height="400">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="100"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{Binding FullName}" FontSize="16"/>
+                        <TextBlock Grid.Column="1" Text="{Binding RoleName}" FontSize="14" Foreground="#e94560"/>
+                        <TextBlock Grid.Column="2" Text="{Binding IsFrozenText}" FontSize="14" Foreground="Yellow"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+            <ComboBox x:Name="CbRole" Width="150" Height="35" Margin="0,0,10,0">
+                <ComboBoxItem Content="1 - Клиент"/>
+                <ComboBoxItem Content="2 - Мастер"/>
+                <ComboBoxItem Content="3 - Менеджер"/>
+                <ComboBoxItem Content="4 - Админ"/>
+            </ComboBox>
+            <Button Content="Изменить роль" Width="150" Height="40" 
+                Background="#e94560" Foreground="White" 
+                Margin="0,0,10,0" Click="BtnChangeRole_Click"/>
+            <Button Content="Заморозить/Разморозить" Width="200" Height="40" 
+                Background="#0f3460" Foreground="White" 
+                Margin="0,0,10,0" Click="BtnFreeze_Click"/>
+            <Button Content="← Назад" Width="100" Height="40" 
+                Background="Transparent" Foreground="#e94560" 
+                Click="BtnBack_Click"/>
+        </StackPanel>
     </Grid>
 </Page>

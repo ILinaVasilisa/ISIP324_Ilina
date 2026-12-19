@@ -8,7 +8,67 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="MasterPage">
 
-    <Grid>
-        
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Мои записи" FontSize="28" Foreground="#e94560" 
+               HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#0f3460" CornerRadius="10" Padding="15" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Предстоящие записи" FontSize="20" Foreground="White" Margin="0,0,0,10"/>
+                    <ListBox x:Name="LbAppointments" Background="#16213e" Foreground="White" 
+                         Height="400" SelectionChanged="LbAppointments_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="5">
+                                    <TextBlock Text="{Binding AppointmentDateTime, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" 
+                                           FontSize="16" Foreground="#e94560"/>
+                                    <TextBlock Text="{Binding Client.FullName}" FontSize="14"/>
+                                    <TextBlock Text="{Binding Service.Name}" FontSize="12" Foreground="Gray"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#0f3460" CornerRadius="10" Padding="15" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Мои услуги" FontSize="20" Foreground="White" Margin="0,0,0,10"/>
+                    <ListBox x:Name="LbMyServices" Background="#16213e" Foreground="White" BorderBrush="#e94560" BorderThickness="1" Height="200">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="5">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding ServiceName}" FontSize="14" Foreground="White" VerticalAlignment="Center"/>
+                                    <Button Grid.Column="1" Content="Удалить" Width="80" Height="25" Background="#e94560" Foreground="White" Margin="5,0,0,0" Click="BtnRemoveService_Click" Tag="{Binding ServiceId}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Text="Добавить услугу:" Foreground="#e94560" Margin="0,10,0,5"/>
+                    <ComboBox x:Name="CbAllServices" Height="30" Margin="0,0,0,10"/>
+                    <Button Content="Добавить" Height="35" Click="BtnAddService_Click" 
+                        Background="#e94560" Foreground="White"/>
+
+                    <Button Content="Назад" Height="35" Click="BtnBack_Click" 
+                        Margin="0,10,0,0" Background="Transparent" Foreground="#e94560"/>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Page>

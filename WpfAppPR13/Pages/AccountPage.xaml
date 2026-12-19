@@ -8,7 +8,64 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="AccountPage">
 
-    <Grid>
-        
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Мой аккаунт" Style="{StaticResource HeaderTitle}" Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Мои записи -->
+            <Border Grid.Column="0" Background="{StaticResource PanelColor}" CornerRadius="10" Padding="15" Margin="0,0,10,0">
+                <StackPanel>
+                    <TextBlock Text="Мои записи" FontSize="20" Foreground="{StaticResource TextColor}" 
+                           Margin="0,0,0,10"/>
+                    <ListBox x:Name="LbMyAppointments" Background="{StaticResource BgColor}" 
+                         Foreground="{StaticResource TextColor}" 
+                         BorderBrush="{StaticResource AccentColor}" BorderThickness="1" Height="400">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="{Binding AppointmentDateTime, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}" 
+                                           FontSize="18" Foreground="{StaticResource AccentColor}"/>
+                                    <TextBlock Text="{Binding MasterID}" FontSize="14"/>
+                                    <TextBlock Text="{Binding ServiceID}" FontSize="14" Foreground="Gray"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- Мои заказы -->
+            <Border Grid.Column="1" Background="{StaticResource PanelColor}" CornerRadius="10" Padding="15" Margin="10,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Мои заказы" FontSize="20" Foreground="{StaticResource TextColor}" 
+                           Margin="0,0,0,10"/>
+                    <ListBox x:Name="LbMyOrders" Background="{StaticResource BgColor}" 
+                         Foreground="{StaticResource TextColor}" 
+                         BorderBrush="{StaticResource AccentColor}" BorderThickness="1" Height="400">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="{Binding OrderDate, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                           FontSize="18" Foreground="{StaticResource AccentColor}"/>
+                                    <TextBlock Text="{Binding DeliveryDate, StringFormat='Доставка: {0:dd.MM.yyyy}'}" 
+                                           FontSize="14"/>
+                                    <TextBlock Text="{Binding PaymentMethod}" FontSize="14" Foreground="Gray"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Page>

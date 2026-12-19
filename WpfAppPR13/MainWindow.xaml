@@ -12,12 +12,10 @@
                 <TextBlock Text="КОСМИЧЕСКАЯ ЛОЖА" Style="{StaticResource HeaderTitle}" 
                            FontSize="24" VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
-                    <Button x:Name="BtnAccount" Content="Аккаунт" Style="{StaticResource MainButton}" 
-                            Width="130" Margin="0,0,10,0" Click="BtnAccount_Click" Visibility="Collapsed"/>
-                    <Button Content="Корзина" Style="{StaticResource MainButton}" 
-                            Width="130" Margin="0,0,10,0" Click="BtnCart_Click"/>
-                    <Button x:Name="BtnLogin" Content="Войти" Style="{StaticResource MainButton}" 
-                            Width="100" Click="BtnLogin_Click"/>
+                    <Button x:Name="BtnAccount" Content="Аккаунт" Style="{StaticResource MainButton}" Width="140" Margin="0,0,10,0" Click="BtnAccount_Click" Visibility="Collapsed"/>
+                    <Button x:Name="BtnLogout" Content="Выйти" Style="{StaticResource MainButton}" Width="120" Margin="0,0,10,0" Click="BtnLogout_Click" Visibility="Collapsed"/>
+                    <Button x:Name="BtnCart" Content="Корзина" Style="{StaticResource MainButton}" Width="130" Margin="0,0,10,0" Click="BtnCart_Click"/>
+                    <Button x:Name="BtnLogin" Content="Войти" Style="{StaticResource MainButton}" Width="100" Click="BtnLogin_Click"/>
                 </StackPanel>
             </Grid>
         </Border>

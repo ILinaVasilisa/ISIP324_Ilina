@@ -8,7 +8,29 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="ManagerPage">
 
-    <Grid>
-        
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+            <Button Content="Записи" Width="120" Height="40" Click="BtnShowAppointments_Click" 
+                Background="#e94560" Foreground="White" Margin="0,0,5,0"/>
+            <Button Content="Заказы" Width="120" Height="40" Click="BtnShowOrders_Click" 
+                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
+            <Button Content="Товары" Width="120" Height="40" Click="BtnShowProducts_Click" 
+                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
+            <Button Content="Производители" Width="140" Height="40" Click="BtnShowManufacturers_Click" 
+                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
+            <Button Content="Типы товаров" Width="140" Height="40" Click="BtnShowProductTypes_Click" 
+                Background="#0f3460" Foreground="White" Margin="0,0,5,0"/>
+            <Button Content="Услуги" Width="120" Height="40" Click="BtnShowServices_Click" 
+                Background="#0f3460" Foreground="White"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#0f3460" CornerRadius="10" Padding="15">
+            <ContentControl x:Name="CcContent"/>
+        </Border>
     </Grid>
 </Page>

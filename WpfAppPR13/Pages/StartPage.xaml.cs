@@ -95,7 +95,14 @@ namespace WpfAppPR13.Pages
                 return;
             }
 
-            var selected = LbAppointments.SelectedItem as Appointments;
+            if (Core.CurrentUser.RoleId != 1)
+            {
+                MessageBox.Show("Записываться на услуги может только клиент. " +
+                                "Перейдите в свою панель через кнопку 'Аккаунт'.");
+                return;
+            }
+
+        var selected = LbAppointments.SelectedItem as Appointments;
             if (selected == null)
             {
                 MessageBox.Show("Выберите запись!");

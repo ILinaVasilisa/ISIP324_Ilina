@@ -34,6 +34,13 @@ namespace WpfAppPR13
         {
             MainFrame.Navigate(page);
         }
+        private void BtnLogout_Click(object sender, RoutedEventArgs e)
+        {
+            Core.CurrentUser = null;
+            CartService.Clear();
+            UpdateAuthUI();
+            MainFrame.Navigate(new StartPage());
+        }
 
         public void UpdateAuthUI()
         {
@@ -41,12 +48,19 @@ namespace WpfAppPR13
             {
                 BtnLogin.Visibility = Visibility.Collapsed;
                 BtnAccount.Visibility = Visibility.Visible;
+                BtnLogout.Visibility = Visibility.Visible;
                 BtnAccount.Content = $"{Core.CurrentUser.FullName}";
+
+                BtnCart.Visibility = Core.CurrentUser.RoleId == 1
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
             }
             else
             {
                 BtnLogin.Visibility = Visibility.Visible;
                 BtnAccount.Visibility = Visibility.Collapsed;
+                BtnLogout.Visibility = Visibility.Collapsed;
+                BtnCart.Visibility = Visibility.Collapsed; 
             }
         }
 

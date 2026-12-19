@@ -33,8 +33,18 @@ namespace WpfAppPR13.Pages
 
             Core.CurrentUser = user;
             MessageBox.Show($"Добро пожаловать, {user.FullName}!");
-            (Application.Current.MainWindow as MainWindow).UpdateAuthUI();
-            NavigationService.Navigate(new StartPage());
+
+            var mw = Application.Current.MainWindow as MainWindow;
+            mw.UpdateAuthUI();
+
+            if (user.RoleId == 1)
+                NavigationService?.Navigate(new StartPage());
+            else if (user.RoleId == 2)
+                mw.Navigate(new MasterPage());
+            else if (user.RoleId == 3)
+                mw.Navigate(new ManagerPage());
+            else if (user.RoleId == 4)
+                mw.Navigate(new AdminPage());
         }
 
         private void BtnBack_Click(object sender, RoutedEventArgs e) 
